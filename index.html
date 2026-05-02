@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redline Motors | Esportivos, Seminovos e Importados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Redline Motors">
+      <span class="brand-mark">R</span>
+      <span>Redline Motors</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" aria-label="Menu principal">
+      <a href="#inicio">Início</a>
+      <a href="#carros">Carros</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#financiamento">Financiamento</a>
+      <a href="#contato">Contato</a>
+      <button class="link-button" type="button" data-open-login>Login</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Alternar dark mode">
+        <span class="sun">☀</span>
+        <span class="moon">●</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="inicio">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow">Concessionária premium esportiva</p>
+        <h1>Encontre o carro que transforma chegada em presença.</h1>
+        <p class="hero-copy">
+          Esportivos, seminovos selecionados e importados com curadoria rigorosa,
+          histórico transparente e atendimento direto para acelerar sua compra.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#carros">Ver estoque</a>
+          <a class="btn ghost" href="#financiamento">Simular financiamento</a>
+        </div>
+        <div class="hero-stats" aria-label="Destaques">
+          <span><strong>38</strong> esportivos</span>
+          <span><strong>92%</strong> procedência aprovada</span>
+          <span><strong>24h</strong> proposta rápida</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section highlights" id="destaques">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Destaques</p>
+        <h2>Mais vendidos, ofertas especiais e lançamentos.</h2>
+      </div>
+      <div class="highlight-grid">
+        <article class="highlight-card reveal">
+          <span class="chip">Mais vendido</span>
+          <h3>Performance japonesa</h3>
+          <p>Modelos turbo, tração precisa e preparação documentada.</p>
+        </article>
+        <article class="highlight-card red reveal">
+          <span class="chip">Oferta especial</span>
+          <h3>Taxa reduzida</h3>
+          <p>Condições exclusivas para seminovos premium selecionados.</p>
+        </article>
+        <article class="highlight-card reveal">
+          <span class="chip">Lançamentos</span>
+          <h3>Importados 2026</h3>
+          <p>Curadoria de unidades raras sob encomenda e pronta entrega.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section inventory" id="carros">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Estoque</p>
+        <h2>Veículos à venda</h2>
+      </div>
+
+      <form class="filters reveal" id="filters">
+        <label>
+          Marca
+          <select id="brandFilter">
+            <option value="">Todas</option>
+          </select>
+        </label>
+        <label>
+          Modelo
+          <input id="modelFilter" type="search" placeholder="Ex: Skyline" />
+        </label>
+        <label>
+          Ano mínimo
+          <input id="yearFilter" type="number" min="1990" max="2026" placeholder="2020" />
+        </label>
+        <label>
+          Preço até
+          <input id="priceFilter" type="number" min="0" step="1000" placeholder="500000" />
+        </label>
+        <label>
+          Câmbio
+          <select id="transmissionFilter">
+            <option value="">Todos</option>
+            <option>Manual</option>
+            <option>Automático</option>
+            <option>Automatizado</option>
+          </select>
+        </label>
+        <label>
+          Categoria
+          <select id="categoryFilter">
+            <option value="">Todas</option>
+            <option>Esportivo</option>
+            <option>Seminovo</option>
+            <option>Importado</option>
+          </select>
+        </label>
+      </form>
+
+      <div class="cars-grid" id="carsGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="section car-detail hidden" id="detalhes">
+      <button class="btn back" type="button" id="backToCars">← Voltar aos carros</button>
+      <div id="detailContent"></div>
+    </section>
+
+    <section class="section about" id="sobre">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Sobre</p>
+          <h2>Compra esportiva com processo de concessionária séria.</h2>
+          <p>
+            A Redline Motors combina curadoria automotiva, vistoria técnica,
+            laudo cautelar, análise de procedência e negociação consultiva para
+            entregar carros que fazem sentido na garagem e no contrato.
+          </p>
+        </div>
+        <div class="quality-panel reveal">
+          <span>Laudo cautelar</span>
+          <span>Garantia estendida</span>
+          <span>Entrega nacional</span>
+          <span>Consultoria de importação</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section finance" id="financiamento">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Financiamento</p>
+        <h2>Simule sua proposta</h2>
+      </div>
+      <form class="finance-card reveal" id="financeForm">
+        <label>Valor do carro <input id="financePrice" type="number" value="320000"></label>
+        <label>Entrada <input id="financeDown" type="number" value="80000"></label>
+        <label>Parcelas <select id="financeMonths"><option>24</option><option selected>36</option><option>48</option><option>60</option></select></label>
+        <button class="btn primary" type="submit">Calcular</button>
+        <output id="financeResult">Parcela estimada: R$ 8.394</output>
+      </form>
+    </section>
+
+    <section class="section reviews">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Clientes</p>
+        <h2>Avaliações de quem já acelerou com a gente.</h2>
+      </div>
+      <div class="review-grid">
+        <blockquote class="review-card reveal">
+          <p>"Atendimento direto, histórico claro e entrega impecável. Fechei um esportivo sem surpresa."</p>
+          <cite>Marina Costa</cite>
+        </blockquote>
+        <blockquote class="review-card reveal">
+          <p>"A simulação foi rápida e o carro chegou exatamente como nas fotos e no laudo."</p>
+          <cite>Rafael Nunes</cite>
+        </blockquote>
+        <blockquote class="review-card reveal">
+          <p>"Equipe entende de importados de verdade. Recomendo para quem procura algo especial."</p>
+          <cite>Diego M.</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section contact" id="contato">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Contato</p>
+          <h2>Fale com um consultor</h2>
+          <p>Agende uma visita, peça uma proposta ou envie seu carro para avaliação.</p>
+          <div class="contact-lines">
+            <span>Av. Europa, 1240 - São Paulo, SP</span>
+            <span>(11) 4002-8922</span>
+            <span>contato@redlinemotors.com.br</span>
+          </div>
+        </div>
+        <form class="contact-form reveal">
+          <input type="text" placeholder="Seu nome" required>
+          <input type="email" placeholder="Seu e-mail" required>
+          <input type="tel" placeholder="Telefone">
+          <textarea placeholder="Mensagem" rows="5" required></textarea>
+          <button class="btn primary" type="submit">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section profile hidden" id="perfil">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Área do cliente</p>
+        <h2>Perfil, favoritos e histórico de interesse</h2>
+      </div>
+      <div class="profile-grid">
+        <article class="profile-card">
+          <h3 id="profileName">Visitante</h3>
+          <p id="profileEmail">Faça login para acessar sua área.</p>
+          <button class="btn ghost" type="button" id="logoutButton">Sair</button>
+        </article>
+        <article class="profile-card">
+          <h3>Favoritos</h3>
+          <div id="favoritesList" class="mini-list"></div>
+        </article>
+        <article class="profile-card">
+          <h3>Histórico de interesse</h3>
+          <div id="historyList" class="mini-list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Redline Motors</strong>
+      <p>Esportivos, seminovos e importados com procedência.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#carros">Estoque</a>
+      <a href="#financiamento">Financiamento</a>
+      <a href="#contato">Contato</a>
+      <a href="#sobre">Sobre</a>
+    </div>
+    <div class="socials" aria-label="Redes sociais">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="Facebook">FB</a>
+      <a href="#" aria-label="YouTube">YT</a>
+    </div>
+  </footer>
+
+  <dialog class="auth-modal" id="authModal">
+    <button class="modal-close" type="button" data-close-login aria-label="Fechar">×</button>
+    <div class="auth-tabs">
+      <button class="active" type="button" data-auth-tab="login">Login</button>
+      <button type="button" data-auth-tab="signup">Cadastro</button>
+    </div>
+    <form id="loginForm" class="auth-form">
+      <h2>Entrar na conta</h2>
+      <input id="loginEmail" type="email" placeholder="E-mail" required>
+      <input id="loginPassword" type="password" placeholder="Senha" required>
+      <button class="btn primary" type="submit">Entrar</button>
+      <button class="forgot" type="button">Recuperar senha</button>
+    </form>
+    <form id="signupForm" class="auth-form hidden">
+      <h2>Criar cadastro</h2>
+      <input id="signupName" type="text" placeholder="Nome do usuário" required>
+      <input id="signupEmail" type="email" placeholder="E-mail" required>
+      <input id="signupPassword" type="password" placeholder="Senha" required>
+      <button class="btn primary" type="submit">Cadastrar</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
